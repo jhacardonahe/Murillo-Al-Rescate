@@ -287,6 +287,14 @@ Definidos en `server.py` (`ROLE_PERMISSIONS`):
 
 ---
 
+## 📄 Licencia
+
+Distribuido bajo la licencia **MIT**. Consulta el archivo [`LICENSE`](LICENSE)
+para más detalles. En resumen: puedes usar, copiar y modificar el código
+libremente, siempre que conserves el aviso de copyright.
+
+---
+
 <p align="center">
   Hecho con ❤️ por y para quienes rescatan. <br>
   <strong>En memoria y honor de Nerón y Trufa.</strong> 🐾
