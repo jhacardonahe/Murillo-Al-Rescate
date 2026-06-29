@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Gestión de Mascotas - Al Rescate">
+    <meta name="theme-color" content="#10b981">
+    <title>Al Rescate - Gestión de Mascotas</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+    <link rel="apple-touch-icon" href="/images/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/styles.css?v=2">
+    <!-- Estilos adicionales para el modal de fichas -->
+    <style>
+        /* Modal ficha - scroll y layout */
+        #ficha-modal {
+            overflow-y: auto;
+        }
+        #ficha-modal-content {
+            max-height: 92vh;
+            overflow: hidden;
+        }
+        #ficha-modal-content > .flex-grow {
+            overflow-y: auto;
+        }
+        /* Aspect ratio para fotos */
+        .aspect-square {
+            aspect-ratio: 1 / 1;
+        }
+        /* Columnas responsivas */
+        @media (min-width: 768px) {
+            .md\:col-span-1 { grid-column: span 1 / span 1; }
+            .md\:col-span-2 { grid-column: span 2 / span 2; }
+            .md\:col-span-3 { grid-column: span 3 / span 3; }
+            .md\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+            .md\:p-6 { padding: 1.5rem; }
+            .md\:gap-6 { gap: 1.5rem; }
+        }
+        /* Tamaños de texto faltantes */
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-5xl { font-size: 3rem; line-height: 1; }
+        .text-8xl { font-size: 6rem; line-height: 1; }
+        /* Utilidades */
+        .leading-none { line-height: 1; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, monospace; }
+        .col-span-2 { grid-column: span 2 / span 2; }
+        .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .gap-3 { gap: 0.75rem; }
+        .max-w-5xl { max-width: 64rem; }
+        .space-y-1 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 0.25rem;
+        }
+        /* Colores de texto faltantes */
+        .text-emerald-100 { color: #d1fae5; }
+        .text-emerald-200 { color: #a7f3d0; }
+        .text-blue-200 { color: #bfdbfe; }
+        .text-gray-300 { color: #d1d5db; }
+        /* Hover para colores de texto */
+        .hover\:text-emerald-200:hover { color: #a7f3d0; }
+        .hover\:text-blue-200:hover { color: #bfdbfe; }
+        /* Fondos faltantes */
+        .bg-red-50 { background-color: #fef2f2; }
+        .bg-red-500 { background-color: #ef4444; }
+        .bg-red-100 { background-color: #fee2e2; }
+        .bg-blue-500 { background-color: #3b82f6; }
+        .border-amber-600 { border-color: #d97706; }
+        .border-blue-600 { border-color: #2563eb; }
+        /* Hover backgrounds */
+        .hover\:bg-amber-600:hover { background-color: #d97706; }
+        .hover\:bg-blue-600:hover { background-color: #2563eb; }
+        /* Rounded corners faltantes */
+        .rounded-t-2xl { border-top-left-radius: 1rem; border-top-right-radius: 1rem; }
+        .rounded-b-2xl { border-bottom-left-radius: 1rem; border-bottom-right-radius: 1rem; }
+        /* Min height */
+        .min-h-\[28px\] { min-height: 28px; }
+        /* Flex shrink */
+        .flex-shrink-0 { flex-shrink: 0; }
+        /* Max widths */
+        .max-w-md { max-width: 28rem; }
+        .max-w-2xl { max-width: 42rem; }
+        /* Text sizes */
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        /* Colors faltantes */
+        .text-amber-300 { color: #fcd34d; }
+        .text-blue-300 { color: #93c5fd; }
+        .text-purple-300 { color: #d8b4fe; }
+        .bg-cyan-500 { background-color: #06b6d4; }
+        .from-blue-500 { --tw-gradient-from: #3b82f6; --tw-gradient-to: rgba(59,130,246,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .to-cyan-500 { --tw-gradient-to: #06b6d4; }
+        /* Inline block */
+        .inline-block { display: inline-block; }
+        /* Transforms */
+        .transform { transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+        .hover\:-translate-y-0\.5:hover { --tw-translate-y: -0.125rem; }
+        /* Gray colors */
+        .bg-gray-300 { background-color: #d1d5db; }
+        .hover\:bg-gray-400:hover { background-color: #9ca3af; }
+        .text-gray-400 { color: #9ca3af; }
+        /* Heights */
+        .h-20 { height: 5rem; }
+        /* Grid columns */
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        /* Text xl */
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        /* Padding 1 */
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .pt-3 { padding-top: 0.75rem; }
+        /* Border gray */
+        .border-gray-200 { border-color: #e5e7eb; }
+        /* Gradients teal */
+        .from-emerald-500 { --tw-gradient-from: #10b981; --tw-gradient-to: rgba(16,185,129,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .to-teal-500 { --tw-gradient-to: #14b8a6; }
+        .hover\:from-emerald-600:hover { --tw-gradient-from: #059669; }
+        .hover\:to-teal-600:hover { --tw-gradient-to: #0d9488; }
+        /* Animacion para tarjetas */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== Dashboard (estilos explícitos para evitar dependencia del build de Tailwind) ===== */
+        #modulo-dashboard .dash-header {
+            background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+        }
+        #modulo-dashboard .dash-subtitle { color: #e0e7ff; }
+        #modulo-dashboard .dash-btn {
+            background-color: rgba(255,255,255,0.18);
+            color: #ffffff;
+            transition: background-color .15s ease;
+        }
+        #modulo-dashboard .dash-btn:hover { background-color: rgba(255,255,255,0.32); }
+        #modulo-dashboard .dash-select {
+            background-color: #ffffff;
+            color: #1f2937;
+            border: 1px solid rgba(255,255,255,0.35);
+        }
+        #modulo-dashboard .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        @media (max-width: 1023px) { #modulo-dashboard .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 480px)  { #modulo-dashboard .kpi-grid { grid-template-columns: 1fr; } }
+        #modulo-dashboard .kpi-card {
+            color: #ffffff;
+            border-radius: 1rem;
+            padding: 1.25rem;
+            box-shadow: 0 10px 20px -8px rgba(0,0,0,.18), 0 2px 6px -2px rgba(0,0,0,.10);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        #modulo-dashboard .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -10px rgba(0,0,0,.25); }
+        #modulo-dashboard .kpi-card .kpi-icon  { font-size: 2.75rem; line-height: 1; }
+        #modulo-dashboard .kpi-card .kpi-label { color: rgba(255,255,255,0.9); font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; }
+        #modulo-dashboard .kpi-card .kpi-value { color: #ffffff; font-size: 2.5rem; line-height: 1; font-weight: 800; margin-top: .25rem; }
+        #modulo-dashboard .kpi-card .kpi-sub   { color: rgba(255,255,255,0.92); font-size: .75rem; margin-top: .35rem; }
+        #modulo-dashboard .kpi-total    { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); }
+        #modulo-dashboard .kpi-ester    { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        #modulo-dashboard .kpi-alerta   { background: linear-gradient(135deg, #ef4444 0%, #be123c 100%); }
+        #modulo-dashboard .kpi-vacunas  { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); }
+        #modulo-dashboard .panel {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1rem;
+        }
+        #modulo-dashboard .panel h3 { color: #1f2937; font-weight: 700; margin-bottom: .75rem; }
+        #modulo-dashboard .chart-box { position: relative; height: 16rem; }
+        #modulo-dashboard .chart-box.sm { height: 14rem; }
+        #modulo-dashboard .badge-red   { background:#fee2e2; color:#b91c1c; }
+        #modulo-dashboard .badge-amber { background:#fef3c7; color:#b45309; }
+        #modulo-dashboard .status-loading { background:#f3f4f6; border:1px solid #e5e7eb; color:#4b5563; }
+        #modulo-dashboard .status-error   { background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; }
+        #modulo-dashboard .kpi-adopt    { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+
+        /* Layout sidebar + main */
+        #modulo-dashboard .dash-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 1.25rem;
+        }
+        @media (max-width: 1023px) {
+            #modulo-dashboard .dash-layout { grid-template-columns: 1fr; }
+        }
+        #modulo-dashboard .sidebar {
+            background:#ffffff;
+            border:1px solid #e5e7eb;
+            border-radius: .75rem;
+            padding: 1rem;
+            position: sticky;
+            top: 1rem;
+            align-self: start;
+            max-height: calc(100vh - 2rem);
+            overflow-y: auto;
+        }
+        #modulo-dashboard .sidebar h4 {
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            color:#4b5563;
+            font-weight:700;
+            margin-bottom:.4rem;
+        }
+        #modulo-dashboard .sidebar .filter-group { margin-bottom: 1rem; }
+        #modulo-dashboard .pills { display:flex; flex-wrap:wrap; gap:.35rem; }
+        #modulo-dashboard .pill {
+            background:#f3f4f6;
+            color:#374151;
+            border:1px solid #e5e7eb;
+            border-radius:9999px;
+            padding:.3rem .7rem;
+            font-size:.8rem;
+            cursor:pointer;
+            transition:all .15s;
+            user-select:none;
+        }
+        #modulo-dashboard .pill:hover { background:#e5e7eb; }
+        #modulo-dashboard .pill.active {
+            background:#4f46e5;
+            color:#ffffff;
+            border-color:#4f46e5;
+        }
+        #modulo-dashboard .input-fld {
+            width:100%;
+            padding:.4rem .55rem;
+            border:1px solid #d1d5db;
+            border-radius:.4rem;
+            font-size:.85rem;
+            background:#ffffff;
+        }
+        #modulo-dashboard .input-fld:focus { outline:2px solid #6366f1; border-color:#6366f1; }
+        #modulo-dashboard .date-row { display:grid; grid-template-columns:1fr 1fr; gap:.4rem; }
+        #modulo-dashboard .btn-clear {
+            width:100%;
+            background:#ef4444;
+            color:#ffffff;
+            border:none;
+            padding:.5rem;
+            border-radius:.5rem;
+            font-weight:600;
+            font-size:.85rem;
+            cursor:pointer;
+        }
+        #modulo-dashboard .btn-clear:hover { background:#dc2626; }
+
+        /* Selector de gráficos */
+        #modulo-dashboard .chart-selector {
+            display:flex;
+            flex-wrap:wrap;
+            gap:.4rem;
+            background:#f9fafb;
+            border:1px solid #e5e7eb;
+            border-radius:.6rem;
+            padding:.5rem;
+            margin-bottom:1rem;
+        }
+        #modulo-dashboard .chart-tab {
+            background:#ffffff;
+            color:#374151;
+            border:1px solid #e5e7eb;
+            border-radius:.45rem;
+            padding:.45rem .85rem;
+            font-size:.85rem;
+            font-weight:500;
+            cursor:pointer;
+            transition:all .15s;
+        }
+        #modulo-dashboard .chart-tab:hover { background:#f3f4f6; }
+        #modulo-dashboard .chart-tab.active {
+            background:#4f46e5;
+            color:#ffffff;
+            border-color:#4f46e5;
+            box-shadow:0 2px 6px rgba(79,70,229,.25);
+        }
+        #modulo-dashboard .chart-panel { display:none; }
+        #modulo-dashboard .chart-panel.active { display:block; animation: fadeInUp .25s ease; }
+        #modulo-dashboard .chart-box.tall { height: 22rem; }
+        #modulo-dashboard .chart-box.xtall { height: 28rem; }
+
+        /* Tabla */
+        #modulo-dashboard .data-table {
+            width:100%;
+            border-collapse:collapse;
+            font-size:.85rem;
+        }
+        #modulo-dashboard .data-table th {
+            background:#f3f4f6;
+            color:#374151;
+            text-align:left;
+            padding:.55rem .65rem;
+            font-weight:600;
+            border-bottom:1px solid #e5e7eb;
+            position:sticky; top:0;
+        }
+        #modulo-dashboard .data-table td {
+            padding:.5rem .65rem;
+            border-bottom:1px solid #f3f4f6;
+            color:#1f2937;
+        }
+        #modulo-dashboard .data-table tr:hover td { background:#f9fafb; }
+        #modulo-dashboard .table-wrap {
+            max-height: 28rem;
+            overflow:auto;
+            border:1px solid #e5e7eb;
+            border-radius:.5rem;
+        }
+        #modulo-dashboard .tag {
+            display:inline-block;
+            padding:.15rem .55rem;
+            border-radius:9999px;
+            font-size:.7rem;
+            font-weight:600;
+        }
+        #modulo-dashboard .tag-perro { background:#dbeafe; color:#1e40af; }
+        #modulo-dashboard .tag-gato  { background:#fce7f3; color:#9d174d; }
+        #modulo-dashboard .tag-si    { background:#dcfce7; color:#166534; }
+        #modulo-dashboard .tag-no    { background:#fee2e2; color:#991b1b; }
+        #modulo-dashboard .empty-msg {
+            padding:2rem;
+            text-align:center;
+            color:#6b7280;
+            background:#f9fafb;
+            border:1px dashed #d1d5db;
+            border-radius:.5rem;
+            font-size:.95rem;
+        }
+
+        /* ===== Responsive: tablet y móvil ===== */
+        @media (max-width: 1023px) {
+            #modulo-dashboard .dash-layout > .sidebar { order: 2; }
+            #modulo-dashboard .dash-layout > div      { order: 1; }
+            #modulo-dashboard .sidebar {
+                position: static;
+                max-height: none;
+                overflow: visible;
+                top: auto;
+            }
+        }
+        @media (max-width: 767px) {
+            #modulo-dashboard .dash-header {
+                padding: 1rem;
+                border-radius: .75rem .75rem 0 0;
+            }
+            #modulo-dashboard .dash-header h2 { font-size: 1.15rem; margin-bottom: .15rem; }
+            #modulo-dashboard .dash-subtitle  { font-size: .75rem; }
+            #modulo-dashboard .dash-btn       { padding: .4rem .75rem; font-size: .8rem; }
+
+            #modulo-dashboard .kpi-grid { gap: .65rem; }
+            #modulo-dashboard .kpi-card {
+                aspect-ratio: auto;
+                padding: .9rem;
+                min-height: 6.5rem;
+                flex-direction: row;
+                align-items: center;
+                gap: .75rem;
+                text-align: left;
+            }
+            #modulo-dashboard .kpi-card .kpi-icon  { font-size: 2rem; }
+            #modulo-dashboard .kpi-card .kpi-value { font-size: 1.75rem; margin-top: .1rem; }
+            #modulo-dashboard .kpi-card .kpi-label { font-size: .7rem; }
+            #modulo-dashboard .kpi-card .kpi-sub   { font-size: .7rem; }
+
+            #modulo-dashboard .chart-selector {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+            }
+            #modulo-dashboard .chart-tab {
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+
+            #modulo-dashboard .chart-box       { height: 14rem; }
+            #modulo-dashboard .chart-box.sm    { height: 12rem; }
+            #modulo-dashboard .chart-box.tall  { height: 16rem; }
+            #modulo-dashboard .chart-box.xtall { height: 20rem; }
+
+            #modulo-dashboard .panel { padding: .75rem; }
+            #modulo-dashboard .panel h3 { font-size: .95rem; }
+
+            #modulo-dashboard .data-table { font-size: .75rem; }
+            #modulo-dashboard .data-table th,
+            #modulo-dashboard .data-table td { padding: .4rem .5rem; }
+            #modulo-dashboard .table-wrap { max-height: 22rem; }
+
+            #modulo-dashboard .sidebar { padding: .85rem; }
+            #modulo-dashboard .filter-group { margin-bottom: .75rem; }
+        }
+    </style>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- ========== PANTALLA DE LOGIN ========== -->
+    <div id="login-screen" class="fixed inset-0 z-[200] bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-8">
+            <div class="text-center mb-8">
+                <span class="text-6xl">🐾</span>
+                <h1 class="text-2xl font-bold text-gray-800 mt-3">Al Rescate</h1>
+                <p class="text-gray-500 text-sm mt-1">Ingresa tus credenciales para continuar</p>
+            </div>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Usuario</label>
+                    <input id="login-username" type="text" required autocomplete="username"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        placeholder="Nombre de usuario">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
+                    <input id="login-password" type="password" required autocomplete="current-password"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        placeholder="••••••••">
+                </div>
+                <p id="login-error" class="text-red-500 text-sm min-h-[18px]"></p>
+                <button id="login-btn" type="submit"
+                    class="w-full py-3 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700 transition-colors disabled:opacity-60">
+                    Ingresar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header id="app-header" class="hidden bg-gradient-to-r from-emerald-600 to-teal-600 shadow-lg sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <span class="text-3xl">🐾</span>
+                    <h1 class="text-white text-xl font-bold">Al Rescate</h1>
+                </div>
+                <div class="hidden md:flex items-center gap-2">
+                    <button onclick="showModule('registro')" id="nav-registro"
+                        class="nav-btn active px-4 py-2 rounded-lg text-white hover:bg-white/20 transition-all">
+                        📝 Registro
+                    </button>
+                    <button onclick="showModule('actualizar')" id="nav-actualizar"
+                        class="nav-btn px-4 py-2 rounded-lg text-white hover:bg-white/20 transition-all">
+                        ✏️ Actualizar
+                    </button>
+                    <button onclick="showModule('consulta')" id="nav-consulta"
+                        class="nav-btn px-4 py-2 rounded-lg text-white hover:bg-white/20 transition-all">
+                        📋 Consulta
+                    </button>
+                    <button onclick="showModule('dashboard')" id="nav-dashboard"
+                        class="nav-btn px-4 py-2 rounded-lg text-white hover:bg-white/20 transition-all">
+                        📊 Dashboard
+                    </button>
+                    <button onclick="showModule('usuarios'); loadUsers();" id="nav-usuarios"
+                        class="nav-btn px-4 py-2 rounded-lg text-white hover:bg-white/20 transition-all">
+                        👥 Usuarios
+                    </button>
+                    <!-- Separador -->
+                    <div class="w-px h-5 bg-white/30 mx-1"></div>
+                    <!-- Info usuario -->
+                    <div class="text-right leading-tight">
+                        <p class="text-white text-sm font-semibold" id="header-username">-</p>
+                        <p class="text-white/70 text-xs" id="header-role">-</p>
+                    </div>
+                    <button onclick="Auth.logout()"
+                        class="ml-1 px-3 py-1 bg-white/20 text-white text-sm rounded-lg hover:bg-white/30 transition-all font-medium">
+                        Salir
+                    </button>
+                </div>
+                <!-- Mobile menu button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-3">
+                <button id="mob-nav-registro" onclick="showModule('registro')" class="block w-full text-left px-4 py-2 text-white hover:bg-white/20 rounded">📝 Registro</button>
+                <button id="mob-nav-actualizar" onclick="showModule('actualizar')" class="block w-full text-left px-4 py-2 text-white hover:bg-white/20 rounded">✏️ Actualizar</button>
+                <button id="mob-nav-consulta" onclick="showModule('consulta')" class="block w-full text-left px-4 py-2 text-white hover:bg-white/20 rounded">📋 Consulta</button>
+                <button id="mob-nav-dashboard" onclick="showModule('dashboard')" class="block w-full text-left px-4 py-2 text-white hover:bg-white/20 rounded">📊 Dashboard</button>
+                <button id="mob-nav-usuarios" onclick="showModule('usuarios'); loadUsers();" class="block w-full text-left px-4 py-2 text-white hover:bg-white/20 rounded">👥 Usuarios</button>
+                <div class="border-t border-white/20 mt-2 pt-2 px-4 flex items-center justify-between">
+                    <p class="text-white/70 text-xs" id="mob-header-username"></p>
+                    <button onclick="Auth.logout()" class="text-white/80 text-sm hover:text-white font-medium">Cerrar sesión</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="app-content" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-2"></div>
+
+        <!-- ========== MÓDULO 1: REGISTRO ========== -->
+        <section id="modulo-registro" class="module-section">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="text-4xl">🐕</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">Registro Murillo al Rescate</h2>
+                        <p class="text-gray-500">Complete los campos de registro</p>
+                    </div>
+                </div>
+
+                <form id="form-registro" class="space-y-6">
+                    <!-- Sección: Tiempo e Identidad -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-semibold text-emerald-700 border-b pb-2">📅 Información General</h3>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Registro *</label>
+                                <input type="date" name="fecha" id="fecha" required
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Especie *</label>
+                                <select name="especie" id="especie" required
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                                    <option value="">Seleccione...</option>
+                                    <option value="perro">🐕 Perro</option>
+                                    <option value="gato">🐈 Gato</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nombre de la Mascota *</label>
+                                <input type="text" name="nombre" id="nombre" required placeholder="Ej: Max"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Raza</label>
+                                <input type="text" name="raza" id="raza" placeholder="Ej: Labrador, Mestizo"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Sexo *</label>
+                                <select name="sexo" id="sexo" required
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                                    <option value="">Seleccione...</option>
+                                    <option value="macho">♂️ Macho</option>
+                                    <option value="hembra">♀️ Hembra</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Edad Aproximada</label>
+                                <input type="text" name="edad_aproximada" id="edad_aproximada" placeholder="Ej: 2 años, 6 meses, cachorro"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
+                                <textarea name="descripcion" id="descripcion" rows="3"
+                                    placeholder="Describe características físicas, color, tamaño, señas particulares..."
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Sección: Salud -->
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-semibold text-emerald-700 border-b pb-2">🏥 Información de Salud</h3>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Enfermedad Actual</label>
+                                <input type="text" name="enfermedad" id="enfermedad" placeholder="Ninguna o especifique"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Esterilización *</label>
+                                <div class="flex space-x-4">
+                                    <label class="flex items-center space-x-2 cursor-pointer">
+                                        <input type="radio" name="esterilizacion" value="si" required
+                                            class="w-4 h-4 text-emerald-600 focus:ring-emerald-500">
+                                        <span>Sí</span>
+                                    </label>
+                                    <label class="flex items-center space-x-2 cursor-pointer">
+                                        <input type="radio" name="esterilizacion" value="no" required
+                                            class="w-4 h-4 text-emerald-600 focus:ring-emerald-500">
+                                        <span>No</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <button type="button" onclick="toggleVacunas()"
+                                    class="flex items-center space-x-2 text-emerald-600 hover:text-emerald-700 font-medium mb-2">
+                                    <span id="vacunas-icon" class="text-xl transition-transform">+</span>
+                                    <span>Agregar vacunas</span>
+                                </button>
+                                <div id="vacunas-container" class="hidden space-y-3">
+                                    <div id="vacunas-list" class="space-y-2">
+                                        <!-- Vacunas dinámicas -->
+                                    </div>
+                                    <button type="button" onclick="agregarVacuna()" id="btn-agregar-vacuna"
+                                        class="text-sm text-emerald-600 hover:text-emerald-700 flex items-center space-x-1">
+                                        <span>+</span>
+                                        <span>Agregar otra vacuna</span>
+                                    </button>
+                                    <p id="vacunas-limit" class="text-xs text-gray-400 hidden">Máximo 10 vacunas</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <button type="button" onclick="toggleDesparasitaciones()"
+                                    class="flex items-center space-x-2 text-emerald-600 hover:text-emerald-700 font-medium mb-2">
+                                    <span id="desparasitaciones-icon" class="text-xl transition-transform">+</span>
+                                    <span>Desparasitaciones</span>
+                                </button>
+                                <div id="desparasitaciones-container" class="hidden space-y-3">
+                                    <div id="desparasitaciones-list" class="space-y-2">
+                                        <!-- Desparasitaciones dinámicas -->
+                                    </div>
+                                    <button type="button" onclick="agregarDesparasitacion()" id="btn-agregar-desparasitacion"
+                                        class="text-sm text-emerald-600 hover:text-emerald-700 flex items-center space-x-1">
+                                        <span>+</span>
+                                        <span>Agregar otra desparasitación</span>
+                                    </button>
+                                    <p id="desparasitaciones-limit" class="text-xs text-gray-400 hidden">Máximo 10 desparasitaciones</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección: Comportamiento -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-emerald-700 border-b pb-2">🐾 Comportamiento</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Conducta</label>
+                                <textarea name="conducta" id="conducta" rows="3"
+                                    placeholder="Describa el comportamiento general de la mascota..."
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                            </div>
+
+                            <!-- Módulo de Mordeduras -->
+                            <div>
+                                <button type="button" onclick="toggleMordeduras()"
+                                    class="flex items-center space-x-2 text-red-600 hover:text-red-700 font-medium mb-2">
+                                    <span id="mordeduras-icon" class="text-xl transition-transform">+</span>
+                                    <span>Agregar historial de mordeduras</span>
+                                </button>
+                                <div id="mordeduras-container" class="hidden space-y-3">
+                                    <p class="text-xs text-gray-500 mb-2">Registre si la mascota ha mordido a alguna persona</p>
+                                    <div id="mordeduras-list" class="space-y-2">
+                                        <!-- Mordeduras dinámicas -->
+                                    </div>
+                                    <button type="button" onclick="agregarMordedura()" id="btn-agregar-mordedura"
+                                        class="text-sm text-red-600 hover:text-red-700 flex items-center space-x-1">
+                                        <span>+</span>
+                                        <span>Agregar otro incidente</span>
+                                    </button>
+                                    <p id="mordeduras-limit" class="text-xs text-gray-400 hidden">Máximo 10 incidentes</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Ubicación donde se vio</label>
+                                <button type="button" id="btn-abrir-mapa"
+                                    class="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-blue-50 border border-blue-300 rounded-lg text-blue-600 hover:bg-blue-100 transition-colors">
+                                    <span>📍</span>
+                                    <span>Seleccionar ubicación en mapa</span>
+                                </button>
+                                <div id="coordenadas-display" class="mt-2 hidden">
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="block text-xs text-gray-500">Latitud</label>
+                                            <input type="text" name="latitud" id="latitud" readonly
+                                                class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-sm text-gray-600">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs text-gray-500">Longitud</label>
+                                            <input type="text" name="longitud" id="longitud" readonly
+                                                class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-sm text-gray-600">
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-green-600 mt-1">✓ Ubicación seleccionada</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección: Fotos -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-emerald-700 border-b pb-2">📷 Fotos de la Mascota</h3>
+                        <p class="text-sm text-gray-500">Suba hasta 3 fotos desde diferentes ángulos para mejor identificación</p>
+
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <!-- Foto Frontal -->
+                            <div class="flex flex-col items-center">
+                                <div id="preview-container-frontal" class="w-40 h-40 border-2 border-dashed border-blue-300 rounded-xl flex items-center justify-center bg-blue-50 mb-3 overflow-hidden">
+                                    <div id="preview-placeholder-frontal" class="text-center text-blue-400">
+                                        <span class="text-3xl">😺</span>
+                                        <p class="text-xs mt-1">Frontal</p>
+                                    </div>
+                                    <img id="preview-image-frontal" class="hidden w-full h-full object-cover" alt="Preview Frontal">
+                                </div>
+                                <div class="flex flex-col gap-2 w-40">
+                                    <label class="cursor-pointer bg-blue-100 text-blue-700 px-3 py-2 rounded-lg hover:bg-blue-200 transition-colors text-sm text-center whitespace-nowrap">
+                                        <span>📁 Seleccionar</span>
+                                        <input type="file" name="foto_frontal" id="foto_frontal" accept="image/*" class="hidden" onchange="previewImage(this, 'frontal')">
+                                    </label>
+                                    <button type="button" id="btn-cargar-frontal" onclick="subirFotoIndividual('frontal')" disabled
+                                        class="bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors whitespace-nowrap">
+                                        <span id="btn-cargar-frontal-text">⬆ Cargar</span>
+                                    </button>
+                                </div>
+                                <div id="progress-frontal" class="hidden w-40 mt-2">
+                                    <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                                        <div id="progress-bar-frontal" class="bg-blue-600 h-2 rounded-full transition-all duration-150" style="width:0%"></div>
+                                    </div>
+                                    <p id="progress-text-frontal" class="text-xs text-gray-500 mt-1 text-center">0%</p>
+                                </div>
+                            </div>
+
+                            <!-- Foto Lateral -->
+                            <div class="flex flex-col items-center">
+                                <div id="preview-container-lateral" class="w-40 h-40 border-2 border-dashed border-amber-300 rounded-xl flex items-center justify-center bg-amber-50 mb-3 overflow-hidden">
+                                    <div id="preview-placeholder-lateral" class="text-center text-amber-400">
+                                        <span class="text-3xl">🐕</span>
+                                        <p class="text-xs mt-1">Lateral</p>
+                                    </div>
+                                    <img id="preview-image-lateral" class="hidden w-full h-full object-cover" alt="Preview Lateral">
+                                </div>
+                                <div class="flex flex-col gap-2 w-40">
+                                    <label class="cursor-pointer bg-amber-100 text-amber-700 px-3 py-2 rounded-lg hover:bg-amber-200 transition-colors text-sm text-center whitespace-nowrap">
+                                        <span>📁 Seleccionar</span>
+                                        <input type="file" name="foto_lateral" id="foto_lateral" accept="image/*" class="hidden" onchange="previewImage(this, 'lateral')">
+                                    </label>
+                                    <button type="button" id="btn-cargar-lateral" onclick="subirFotoIndividual('lateral')" disabled
+                                        class="bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors whitespace-nowrap">
+                                        <span id="btn-cargar-lateral-text">⬆ Cargar</span>
+                                    </button>
+                                </div>
+                                <div id="progress-lateral" class="hidden w-40 mt-2">
+                                    <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                                        <div id="progress-bar-lateral" class="bg-amber-600 h-2 rounded-full transition-all duration-150" style="width:0%"></div>
+                                    </div>
+                                    <p id="progress-text-lateral" class="text-xs text-gray-500 mt-1 text-center">0%</p>
+                                </div>
+                            </div>
+
+                            <!-- Foto Superior -->
+                            <div class="flex flex-col items-center">
+                                <div id="preview-container-superior" class="w-40 h-40 border-2 border-dashed border-purple-300 rounded-xl flex items-center justify-center bg-purple-50 mb-3 overflow-hidden">
+                                    <div id="preview-placeholder-superior" class="text-center text-purple-400">
+                                        <span class="text-3xl">🐾</span>
+                                        <p class="text-xs mt-1">Superior</p>
+                                    </div>
+                                    <img id="preview-image-superior" class="hidden w-full h-full object-cover" alt="Preview Superior">
+                                </div>
+                                <div class="flex flex-col gap-2 w-40">
+                                    <label class="cursor-pointer bg-purple-100 text-purple-700 px-3 py-2 rounded-lg hover:bg-purple-200 transition-colors text-sm text-center whitespace-nowrap">
+                                        <span>📁 Seleccionar</span>
+                                        <input type="file" name="foto_superior" id="foto_superior" accept="image/*" class="hidden" onchange="previewImage(this, 'superior')">
+                                    </label>
+                                    <button type="button" id="btn-cargar-superior" onclick="subirFotoIndividual('superior')" disabled
+                                        class="bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors whitespace-nowrap">
+                                        <span id="btn-cargar-superior-text">⬆ Cargar</span>
+                                    </button>
+                                </div>
+                                <div id="progress-superior" class="hidden w-40 mt-2">
+                                    <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                                        <div id="progress-bar-superior" class="bg-purple-600 h-2 rounded-full transition-all duration-150" style="width:0%"></div>
+                                    </div>
+                                    <p id="progress-text-superior" class="text-xs text-gray-500 mt-1 text-center">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 text-center">Máximo 5MB por imagen. Se comprimirán automáticamente.</p>
+                    </div>
+
+                    <!-- Sección: Situación y Adopción -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-emerald-700 border-b pb-2">📋 Situación de la Mascota</h3>
+
+                        <!-- Situación de la mascota -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Situación *</label>
+                            <select name="situacion_mascota" id="situacion_mascota" required
+                                onchange="toggleCamposTutor()"
+                                class="w-full md:w-1/2 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                                <option value="">Seleccione una opción...</option>
+                                <option value="abandonado">Abandonado</option>
+                                <option value="callejero_murillo">Callejero Murillo</option>
+                                <option value="hogar_de_paso">Hogar de paso</option>
+                                <option value="hogar_permanente">Hogar permanente</option>
+                            </select>
+                        </div>
+
+                        <!-- Datos del Tutor (se muestra solo si situación = tutor_encargado) -->
+                        <div id="seccion-tutor" class="hidden bg-emerald-50 p-4 rounded-lg border border-emerald-200">
+                            <h4 class="text-md font-semibold text-emerald-700 mb-3">👤 Datos del Tutor</h4>
+                            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Nombre del Tutor *</label>
+                                    <input type="text" name="tutor_nombre" id="tutor_nombre" placeholder="Nombre completo"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Teléfono *</label>
+                                    <input type="tel" name="tutor_telefono" id="tutor_telefono" placeholder="+57 300 123 4567"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Ubicación</label>
+                                    <input type="text" name="tutor_ubicacion" id="tutor_ubicacion" placeholder="Dirección o barrio"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Estado de tenencia *</label>
+                                    <select name="estado_tenencia" id="estado_tenencia"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                                        <option value="">Seleccione...</option>
+                                        <option value="responsable">Tenencia responsable</option>
+                                        <option value="irregular">Tenencia irregular</option>
+                                        <option value="malas_condiciones">Tenencia en malas condiciones</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Apto para adopción -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">¿Apto para adopción? *</label>
+                            <div class="flex space-x-6">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="apto_adopcion" value="si" required
+                                        class="w-4 h-4 text-emerald-600 focus:ring-emerald-500">
+                                    <span>Sí</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="apto_adopcion" value="no" required
+                                        class="w-4 h-4 text-emerald-600 focus:ring-emerald-500">
+                                    <span>No</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Indicador de Progreso -->
+                    <div id="registro-progress" class="hidden text-center py-3">
+                        <div class="inline-flex items-center space-x-3 bg-blue-50 text-blue-700 px-4 py-2 rounded-lg">
+                            <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span class="font-medium">Procesando...</span>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Envío -->
+                    <div class="flex justify-center pt-4">
+                        <button type="submit" id="btn-registrar"
+                            class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-8 py-3 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all flex items-center space-x-2">
+                            <span>Registrar</span>
+                            <span>🐾</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========== MÓDULO 2: ACTUALIZAR ========== -->
+        <section id="modulo-actualizar" class="module-section hidden">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="text-4xl">✏️</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">Actualizar Mascota</h2>
+                        <p class="text-gray-500">Busque y actualice la información de una mascota registrada</p>
+                    </div>
+                </div>
+
+                <!-- Buscador -->
+                <div class="mb-8 p-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl">
+                    <h3 class="text-lg font-semibold text-blue-700 mb-4">🔍 Buscar Mascota</h3>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <input type="text" id="buscar-termino" placeholder="Nombre de mascota o teléfono del tutor"
+                                onclick="irABuscar()" onfocus="irABuscar()" readonly
+                                class="w-full px-4 py-3 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer bg-white">
+                        </div>
+                        <button onclick="irABuscar()" id="btn-buscar"
+                            class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            <span>Buscar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resultados de búsqueda -->
+                <div id="resultados-busqueda" class="hidden mb-8">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-4">Resultados:</h3>
+                    <div id="lista-resultados" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Se llenan dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Formulario de edición (oculto hasta seleccionar) -->
+                <div id="form-edicion-container" class="hidden">
+                    <div class="border-t pt-6 mt-6">
+                        <h3 class="text-lg font-semibold text-amber-700 mb-4">📝 Editar Información</h3>
+                        <form id="form-actualizar" class="space-y-6">
+                            <input type="hidden" id="edit-id" name="id">
+
+                            <!-- Sección: Tiempo e Identidad -->
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <h3 class="text-lg font-semibold text-amber-700 border-b pb-2">📅 Información General</h3>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Registro *</label>
+                                        <input type="date" name="fecha" id="edit-fecha" required
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Especie *</label>
+                                        <select name="especie" id="edit-especie" required
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                                            <option value="">Seleccione...</option>
+                                            <option value="perro">🐕 Perro</option>
+                                            <option value="gato">🐈 Gato</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Nombre de la Mascota *</label>
+                                        <input type="text" name="nombre" id="edit-nombre" required placeholder="Ej: Max"
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Raza</label>
+                                        <input type="text" name="raza" id="edit-raza" placeholder="Ej: Labrador, Mestizo"
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Sexo *</label>
+                                        <select name="sexo" id="edit-sexo" required
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                                            <option value="">Seleccione...</option>
+                                            <option value="macho">♂️ Macho</option>
+                                            <option value="hembra">♀️ Hembra</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Edad Aproximada</label>
+                                        <input type="text" name="edad_aproximada" id="edit-edad_aproximada" placeholder="Ej: 2 años, 6 meses, cachorro"
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
+                                        <textarea name="descripcion" id="edit-descripcion" rows="3"
+                                            placeholder="Describe características físicas, color, tamaño, señas particulares..."
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500"></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Sección: Salud -->
+                                <div class="space-y-4">
+                                    <h3 class="text-lg font-semibold text-amber-700 border-b pb-2">🏥 Información de Salud</h3>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Enfermedad Actual</label>
+                                        <input type="text" name="enfermedad" id="edit-enfermedad" placeholder="Ninguna o especifique"
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Esterilización *</label>
+                                        <div class="flex space-x-4">
+                                            <label class="flex items-center space-x-2 cursor-pointer">
+                                                <input type="radio" name="esterilizacion" value="si" required
+                                                    class="w-4 h-4 text-amber-600 focus:ring-amber-500 edit-esterilizacion-radio">
+                                                <span>Sí</span>
+                                            </label>
+                                            <label class="flex items-center space-x-2 cursor-pointer">
+                                                <input type="radio" name="esterilizacion" value="no" required
+                                                    class="w-4 h-4 text-amber-600 focus:ring-amber-500 edit-esterilizacion-radio">
+                                                <span>No</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <button type="button" onclick="toggleVacunasEdit()"
+                                            class="flex items-center space-x-2 text-amber-600 hover:text-amber-700 font-medium mb-2">
+                                            <span id="edit-vacunas-icon" class="text-xl transition-transform">+</span>
+                                            <span>Agregar vacunas</span>
+                                        </button>
+                                        <div id="edit-vacunas-container" class="hidden space-y-3">
+                                            <div id="edit-vacunas-list" class="space-y-2">
+                                                <!-- Vacunas dinámicas -->
+                                            </div>
+                                            <button type="button" onclick="agregarVacunaEdit()" id="edit-btn-agregar-vacuna"
+                                                class="text-sm text-amber-600 hover:text-amber-700 flex items-center space-x-1">
+                                                <span>+</span>
+                                                <span>Agregar otra vacuna</span>
+                                            </button>
+                                            <p id="edit-vacunas-limit" class="text-xs text-gray-400 hidden">Máximo 10 vacunas</p>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <button type="button" onclick="toggleDesparasitacionesEdit()"
+                                            class="flex items-center space-x-2 text-amber-600 hover:text-amber-700 font-medium mb-2">
+                                            <span id="edit-desparasitaciones-icon" class="text-xl transition-transform">+</span>
+                                            <span>Desparasitaciones</span>
+                                        </button>
+                                        <div id="edit-desparasitaciones-container" class="hidden space-y-3">
+                                            <div id="edit-desparasitaciones-list" class="space-y-2">
+                                                <!-- Desparasitaciones dinámicas -->
+                                            </div>
+                                            <button type="button" onclick="agregarDesparasitacionEdit()" id="edit-btn-agregar-desparasitacion"
+                                                class="text-sm text-amber-600 hover:text-amber-700 flex items-center space-x-1">
+                                                <span>+</span>
+                                                <span>Agregar otra desparasitación</span>
+                                            </button>
+                                            <p id="edit-desparasitaciones-limit" class="text-xs text-gray-400 hidden">Máximo 10 desparasitaciones</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sección: Comportamiento -->
+                            <div class="space-y-4">
+                                <h3 class="text-lg font-semibold text-amber-700 border-b pb-2">🐾 Comportamiento</h3>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Conducta</label>
+                                        <textarea name="conducta" id="edit-conducta" rows="3"
+                                            placeholder="Describa el comportamiento general de la mascota..."
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500"></textarea>
+                                    </div>
+
+                                    <!-- Módulo de Mordeduras -->
+                                    <div>
+                                        <button type="button" onclick="toggleMordedurasEdit()"
+                                            class="flex items-center space-x-2 text-red-600 hover:text-red-700 font-medium mb-2">
+                                            <span id="edit-mordeduras-icon" class="text-xl transition-transform">+</span>
+                                            <span>Agregar historial de mordeduras</span>
+                                        </button>
+                                        <div id="edit-mordeduras-container" class="hidden space-y-3">
+                                            <p class="text-xs text-gray-500 mb-2">Registre si la mascota ha mordido a alguna persona</p>
+                                            <div id="edit-mordeduras-list" class="space-y-2">
+                                                <!-- Mordeduras dinámicas -->
+                                            </div>
+                                            <button type="button" onclick="agregarMordeduraEdit()" id="edit-btn-agregar-mordedura"
+                                                class="text-sm text-red-600 hover:text-red-700 flex items-center space-x-1">
+                                                <span>+</span>
+                                                <span>Agregar otro incidente</span>
+                                            </button>
+                                            <p id="edit-mordeduras-limit" class="text-xs text-gray-400 hidden">Máximo 10 incidentes</p>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Ubicación donde se vio</label>
+                                        <button type="button" id="edit-btn-abrir-mapa"
+                                            class="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-blue-50 border border-blue-300 rounded-lg text-blue-600 hover:bg-blue-100 transition-colors">
+                                            <span>📍</span>
+                                            <span>Seleccionar ubicación en mapa</span>
+                                        </button>
+                                        <div id="edit-coordenadas-display" class="mt-2 hidden">
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <div>
+                                                    <label class="block text-xs text-gray-500">Latitud</label>
+                                                    <input type="text" name="latitud" id="edit-latitud" readonly
+                                                        class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-sm text-gray-600">
+                                                </div>
+                                                <div>
+                                                    <label class="block text-xs text-gray-500">Longitud</label>
+                                                    <input type="text" name="longitud" id="edit-longitud" readonly
+                                                        class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-sm text-gray-600">
+                                                </div>
+                                            </div>
+                                            <p class="text-xs text-green-600 mt-1">✓ Ubicación seleccionada</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sección: Situación y Adopción -->
+                            <div class="space-y-4">
+                                <h3 class="text-lg font-semibold text-amber-700 border-b pb-2">📋 Situación de la Mascota</h3>
+
+                                <!-- Situación de la mascota -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Situación *</label>
+                                    <select name="situacion_mascota" id="edit-situacion_mascota" required
+                                        onchange="toggleCamposTutorEdit()"
+                                        class="w-full md:w-1/2 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                                        <option value="">Seleccione una opción...</option>
+                                        <option value="abandonado">Abandonado</option>
+                                        <option value="callejero_murillo">Callejero Murillo</option>
+                                        <option value="hogar_de_paso">Hogar de paso</option>
+                                        <option value="hogar_permanente">Hogar permanente</option>
+                                    </select>
+                                </div>
+
+                                <!-- Datos del Tutor -->
+                                <div id="edit-seccion-tutor" class="hidden bg-amber-50 p-4 rounded-lg border border-amber-200">
+                                    <h4 class="text-md font-semibold text-amber-700 mb-3">👤 Datos del Tutor</h4>
+                                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre del Tutor *</label>
+                                            <input type="text" name="tutor_nombre" id="edit-tutor_nombre" placeholder="Nombre completo"
+                                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Teléfono *</label>
+                                            <input type="tel" name="tutor_telefono" id="edit-tutor_telefono" placeholder="+57 300 123 4567"
+                                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Ubicación</label>
+                                            <input type="text" name="tutor_ubicacion" id="edit-tutor_ubicacion" placeholder="Dirección o barrio"
+                                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Estado de tenencia *</label>
+                                            <select name="estado_tenencia" id="edit-estado_tenencia"
+                                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                                                <option value="">Seleccione...</option>
+                                                <option value="responsable">Tenencia responsable</option>
+                                                <option value="irregular">Tenencia irregular</option>
+                                                <option value="malas_condiciones">Tenencia en malas condiciones</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Apto para adopción -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">¿Apto para adopción? *</label>
+                                    <div class="flex space-x-6">
+                                        <label class="flex items-center space-x-2 cursor-pointer">
+                                            <input type="radio" name="apto_adopcion" value="si" required
+                                                class="w-4 h-4 text-amber-600 focus:ring-amber-500 edit-apto-adopcion-radio">
+                                            <span>Sí</span>
+                                        </label>
+                                        <label class="flex items-center space-x-2 cursor-pointer">
+                                            <input type="radio" name="apto_adopcion" value="no" required
+                                                class="w-4 h-4 text-amber-600 focus:ring-amber-500 edit-apto-adopcion-radio">
+                                            <span>No</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-center gap-4 pt-4">
+                                <button type="button" onclick="cancelarEdicion()"
+                                    class="bg-gray-200 text-gray-700 px-6 py-3 rounded-xl font-semibold hover:bg-gray-300 transition-colors">
+                                    Cancelar
+                                </button>
+                                <button type="submit" id="btn-actualizar"
+                                    class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all flex items-center space-x-2">
+                                    <span>Guardar Cambios</span>
+                                    <span>💾</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MÓDULO 3: CONSULTA / BUSCADOR ========== -->
+        <section id="modulo-consulta" class="module-section hidden">
+            <!-- Header del buscador -->
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-t-2xl p-6 text-center text-white">
+                <h2 class="text-2xl font-bold mb-1">🔍 Buscador Unificado</h2>
+                <p class="text-emerald-100 text-sm">Filtre por datos de la mascota, del tutor o ambos a la vez</p>
+            </div>
+
+            <!-- Panel de búsqueda -->
+            <div class="bg-white rounded-b-2xl shadow-xl p-6 md:p-8 mb-6">
+                <!-- Sección: Datos de la mascota -->
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-sm font-bold text-gray-500 uppercase tracking-wider">🐾 Datos de la mascota</span>
+                    <div class="flex-1 h-px bg-gray-200"></div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 mb-6">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-500 uppercase">Nombre</label>
+                        <input type="text" id="f-nombre" placeholder="ej. Firulais"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-500 uppercase">Raza</label>
+                        <input type="text" id="f-raza" placeholder="ej. Labrador"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-500 uppercase">Especie</label>
+                        <select id="f-especie" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                            <option value="">Todas</option>
+                            <option value="perro">🐶 Perro</option>
+                            <option value="gato">🐱 Gato</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-500 uppercase">Sexo</label>
+                        <select id="f-sexo" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                            <option value="">Todos</option>
+                            <option value="macho">Macho</option>
+                            <option value="hembra">Hembra</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-500 uppercase">Edad</label>
+                        <input type="text" id="f-edad" placeholder="ej. 2 años"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-500 uppercase">Enfermedad</label>
+                        <input type="text" id="f-enfermedad" placeholder="ej. Tos"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-500 uppercase">Adopción</label>
+                        <select id="f-adopcion" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                            <option value="">Todos</option>
+                            <option value="si">✅ Disponible</option>
+                            <option value="no">❌ No disponible</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-500 uppercase">Alerta mordedura</label>
+                        <select id="f-alerta-mordedura" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                            <option value="">Todos</option>
+                            <option value="TRUE">⚠️ Con alerta</option>
+                            <option value="FALSE">✅ Sin alerta</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Divisor -->
+                <div class="flex items-center gap-3 my-6">
+                    <div class="flex-1 h-px bg-gray-200"></div>
+                    <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full">+ TUTOR</span>
+                    <div class="flex-1 h-px bg-gray-200"></div>
+                </div>
+
+                <!-- Sección: Datos del tutor -->
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-sm font-bold text-gray-500 uppercase tracking-wider">👤 Datos del tutor</span>
+                    <div class="flex-1 h-px bg-gray-200"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-500 uppercase">Nombre del tutor</label>
+                        <input type="text" id="f-tutor" placeholder="ej. Carlos González"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-500 uppercase">Celular / Teléfono</label>
+                        <input type="text" id="f-celular" placeholder="ej. 3001234567"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-500 uppercase">Ubicación / Barrio</label>
+                        <input type="text" id="f-ubicacion" placeholder="ej. Murillo"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <!-- Chips de filtros activos -->
+                <div id="chips-filtros" class="flex flex-wrap gap-2 mb-4 min-h-[28px]"></div>
+
+                <!-- Acciones -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="limpiarFiltros()" class="px-4 py-2 bg-gray-200 text-gray-600 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                        ✕ Limpiar
+                    </button>
+                    <button onclick="buscarAvanzado()" id="btn-buscar-avanzado"
+                        class="flex-1 md:flex-none md:min-w-[200px] px-6 py-2 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        Buscar
+                    </button>
+                    <div class="ml-auto flex items-center gap-2 text-sm text-gray-500">
+                        Mostrar
+                        <select id="per-page" onchange="renderPaginaBusqueda(1)" class="px-2 py-1 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500">
+                            <option value="10">10</option>
+                            <option value="20" selected>20</option>
+                            <option value="30">30</option>
+                        </select>
+                        por página
+                    </div>
+                </div>
+            </div>
+
+            <!-- Área de resultados -->
+            <div id="results-area" class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+                <div class="text-center py-12">
+                    <span class="text-5xl">🔍</span>
+                    <h3 class="text-lg font-bold text-gray-700 mt-4">Complete los filtros y presione Buscar</h3>
+                    <p class="text-gray-500 text-sm mt-1">Puede combinar campos de mascota y tutor a la vez</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MÓDULO 4: DASHBOARD ========== -->
+        <section id="modulo-dashboard" class="module-section hidden">
+            <!-- Header -->
+            <div class="dash-header rounded-t-2xl p-6 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-bold mb-1">📊 Dashboard Analítico</h2>
+                    <p class="dash-subtitle text-sm">Filtros reactivos · Indicadores y gráficos en tiempo real</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="recargarDashboard()" id="btn-recargar-dash"
+                        class="dash-btn px-4 py-2 rounded-lg text-sm font-semibold">
+                        🔄 Recargar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cuerpo del dashboard -->
+            <div class="bg-white rounded-b-2xl shadow-xl p-4 md:p-6">
+                <!-- Estado de carga / error -->
+                <div id="dash-status" class="hidden mb-4"></div>
+
+                <div class="dash-layout">
+                    <!-- ===== SIDEBAR: FILTROS ===== -->
+                    <aside class="sidebar" id="dash-sidebar">
+                        <div class="filter-group">
+                            <h4>🐾 Especie</h4>
+                            <div class="pills" data-filter="especie">
+                                <button type="button" class="pill active" data-value="">Todas</button>
+                                <button type="button" class="pill" data-value="gato">🐱 Gato</button>
+                                <button type="button" class="pill" data-value="perro">🐶 Perro</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>⚥ Sexo</h4>
+                            <div class="pills" data-filter="sexo">
+                                <button type="button" class="pill active" data-value="">Todos</button>
+                                <button type="button" class="pill" data-value="hembra">♀ Hembra</button>
+                                <button type="button" class="pill" data-value="macho">♂ Macho</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>🐕 Raza</h4>
+                            <select id="filter-raza" class="input-fld">
+                                <option value="">Todas las razas</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>✂️ Esterilizado</h4>
+                            <div class="pills" data-filter="esterilizado">
+                                <button type="button" class="pill active" data-value="">Todos</button>
+                                <button type="button" class="pill" data-value="si">Sí</button>
+                                <button type="button" class="pill" data-value="no">No</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>🏡 Apto adopción</h4>
+                            <div class="pills" data-filter="adopcion">
+                                <button type="button" class="pill active" data-value="">Todos</button>
+                                <button type="button" class="pill" data-value="si">Sí</button>
+                                <button type="button" class="pill" data-value="no">No</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>📍 Situación</h4>
+                            <div class="pills" data-filter="situacion">
+                                <button type="button" class="pill active" data-value="">Todas</button>
+                                <button type="button" class="pill" data-value="hogar_permanente">Hogar permanente</button>
+                                <button type="button" class="pill" data-value="hogar_de_paso">Hogar de paso</button>
+                                <button type="button" class="pill" data-value="callejero">Callejero</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>📅 Rango de fechas</h4>
+                            <div class="date-row">
+                                <input type="date" id="filter-desde" class="input-fld" title="Desde">
+                                <input type="date" id="filter-hasta" class="input-fld" title="Hasta">
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>🗓 Mes</h4>
+                            <select id="filter-mes" class="input-fld">
+                                <option value="">Todos los meses</option>
+                                <option value="1">Enero</option>
+                                <option value="2">Febrero</option>
+                                <option value="3">Marzo</option>
+                                <option value="4">Abril</option>
+                                <option value="5">Mayo</option>
+                                <option value="6">Junio</option>
+                                <option value="7">Julio</option>
+                                <option value="8">Agosto</option>
+                                <option value="9">Septiembre</option>
+                                <option value="10">Octubre</option>
+                                <option value="11">Noviembre</option>
+                                <option value="12">Diciembre</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>📆 Año</h4>
+                            <select id="filter-anio" class="input-fld">
+                                <option value="">Todos los años</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="btn-clear" onclick="limpiarFiltrosDashboard()">↺ Limpiar filtros</button>
+                    </aside>
+
+                    <!-- ===== MAIN ===== -->
+                    <div>
+                        <!-- KPIs -->
+                        <div class="kpi-grid mb-5">
+                            <div class="kpi-card kpi-total">
+                                <div class="kpi-icon">🐾</div>
+                                <div>
+                                    <p class="kpi-label">Total registros</p>
+                                    <p id="kpi-total" class="kpi-value">–</p>
+                                </div>
+                            </div>
+                            <div class="kpi-card kpi-ester">
+                                <div class="kpi-icon">✂️</div>
+                                <div>
+                                    <p class="kpi-label">Esterilizados</p>
+                                    <p id="kpi-esterilizados" class="kpi-value">–</p>
+                                    <p id="kpi-esterilizados-pct" class="kpi-sub">–</p>
+                                </div>
+                            </div>
+                            <div class="kpi-card kpi-adopt">
+                                <div class="kpi-icon">🏡</div>
+                                <div>
+                                    <p class="kpi-label">En adopción</p>
+                                    <p id="kpi-adopcion" class="kpi-value">–</p>
+                                    <p id="kpi-adopcion-pct" class="kpi-sub">–</p>
+                                </div>
+                            </div>
+                            <div class="kpi-card kpi-alerta">
+                                <div class="kpi-icon">⚠️</div>
+                                <div>
+                                    <p class="kpi-label">Alerta de mordedura</p>
+                                    <p id="kpi-alerta" class="kpi-value">–</p>
+                                    <p id="kpi-alerta-pct" class="kpi-sub">–</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Selector de gráficos -->
+                        <div class="chart-selector" id="chart-selector">
+                            <button type="button" class="chart-tab active" data-tab="especie">Especie</button>
+                            <button type="button" class="chart-tab" data-tab="sexo">Sexo</button>
+                            <button type="button" class="chart-tab" data-tab="raza">Raza</button>
+                            <button type="button" class="chart-tab" data-tab="esterilizacion">Esterilización</button>
+                            <button type="button" class="chart-tab" data-tab="situacion">Situación</button>
+                            <button type="button" class="chart-tab" data-tab="tenencia">Tenencia</button>
+                            <button type="button" class="chart-tab" data-tab="mordeduras">⚠️ Mordeduras</button>
+                            <button type="button" class="chart-tab" data-tab="listado">📋 Listado</button>
+                        </div>
+
+                        <!-- Paneles -->
+                        <div class="chart-panel active" data-panel="especie">
+                            <div class="panel">
+                                <h3>🐾 Distribución por especie</h3>
+                                <div class="chart-box tall"><canvas id="chart-especie"></canvas></div>
+                                <div id="empty-especie" class="empty-msg hidden">Sin resultados</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-panel" data-panel="sexo">
+                            <div class="panel">
+                                <h3>⚥ Distribución por sexo</h3>
+                                <div class="chart-box tall"><canvas id="chart-sexo"></canvas></div>
+                                <div id="empty-sexo" class="empty-msg hidden">Sin resultados</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-panel" data-panel="raza">
+                            <div class="panel">
+                                <h3>🐕 Razas (orden descendente)</h3>
+                                <div class="chart-box xtall"><canvas id="chart-raza"></canvas></div>
+                                <div id="empty-raza" class="empty-msg hidden">Sin resultados</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-panel" data-panel="esterilizacion">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="panel">
+                                    <h3>✂️ Esterilización</h3>
+                                    <div class="chart-box tall"><canvas id="chart-ester"></canvas></div>
+                                </div>
+                                <div class="panel">
+                                    <h3>🏡 Apto para adopción</h3>
+                                    <div class="chart-box tall"><canvas id="chart-adopcion"></canvas></div>
+                                </div>
+                            </div>
+                            <div id="empty-esterilizacion" class="empty-msg hidden mt-3">Sin resultados</div>
+                        </div>
+
+                        <div class="chart-panel" data-panel="situacion">
+                            <div class="panel">
+                                <h3>📍 Situación</h3>
+                                <div class="chart-box tall"><canvas id="chart-situacion"></canvas></div>
+                                <div id="empty-situacion" class="empty-msg hidden">Sin resultados</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-panel" data-panel="tenencia">
+                            <div class="panel">
+                                <h3>🏠 Estado de tenencia</h3>
+                                <div class="chart-box tall"><canvas id="chart-tenencia"></canvas></div>
+                                <div id="empty-tenencia" class="empty-msg hidden">Sin resultados</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-panel" data-panel="mordeduras">
+                            <div id="mord-content">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                    <div class="panel">
+                                        <h3>⚠️ Con/sin alerta de mordedura</h3>
+                                        <div class="chart-box tall"><canvas id="chart-mord-alerta"></canvas></div>
+                                    </div>
+                                    <div class="panel">
+                                        <h3>🦷 Total mordeduras por animal</h3>
+                                        <div class="chart-box tall"><canvas id="chart-mord-animal"></canvas></div>
+                                    </div>
+                                </div>
+                                <div class="panel">
+                                    <h3>📋 Detalle de mordeduras</h3>
+                                    <div class="table-wrap">
+                                        <table class="data-table" id="tabla-mordeduras">
+                                            <thead>
+                                                <tr>
+                                                    <th>Nombre</th><th>Especie</th><th>Sexo</th>
+                                                    <th>Total mordeduras</th><th>Alerta activa</th><th>Fecha</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="empty-mordeduras" class="empty-msg hidden">✅ Sin mordeduras registradas</div>
+                        </div>
+
+                        <div class="chart-panel" data-panel="listado">
+                            <div class="panel">
+                                <h3>📋 Listado completo</h3>
+                                <div class="table-wrap">
+                                    <table class="data-table" id="tabla-listado">
+                                        <thead>
+                                            <tr>
+                                                <th>Nombre</th><th>Especie</th><th>Raza</th><th>Sexo</th>
+                                                <th>Edad</th><th>Esterilizado</th><th>Adopción</th><th>Fecha registro</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                                <div id="empty-listado" class="empty-msg hidden">Sin resultados</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MÓDULO: USUARIOS (solo admin) ========== -->
+        <section id="modulo-usuarios" class="module-section hidden">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="text-4xl">👥</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">Gestión de Usuarios</h2>
+                        <p class="text-gray-500">Crea y administra los usuarios del sistema</p>
+                    </div>
+                </div>
+
+                <!-- Crear nuevo usuario -->
+                <div class="bg-gray-50 rounded-xl p-5 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-4">Nuevo usuario</h3>
+                    <form id="form-new-user" class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Usuario</label>
+                            <input id="new-username" type="text" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                placeholder="nombre_usuario">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Contraseña</label>
+                            <input id="new-password" type="password" required autocomplete="new-password"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                placeholder="••••••••">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Confirmar contraseña</label>
+                            <input id="new-password-confirm" type="password" required autocomplete="new-password"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                placeholder="••••••••">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Rol</label>
+                            <select id="new-role" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="registrador">Registrador</option>
+                                <option value="operador">Operador</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </div>
+                        <div>
+                            <button type="submit"
+                                class="w-full py-2 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700 transition-colors">
+                                Crear usuario
+                            </button>
+                        </div>
+                        <p id="new-user-error" class="md:col-span-5 text-red-500 text-sm min-h-[18px]"></p>
+                    </form>
+                </div>
+
+                <!-- Tabla de usuarios -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-lg font-semibold text-gray-700">Usuarios registrados</h3>
+                        <button onclick="loadUsers()" class="px-3 py-1 text-sm text-emerald-600 border border-emerald-300 rounded-lg hover:bg-emerald-50 transition-colors">
+                            🔄 Actualizar
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-gray-200">
+                        <table class="w-full text-sm">
+                            <thead class="bg-gray-50 text-gray-600 uppercase text-xs">
+                                <tr>
+                                    <th class="text-left py-3 px-4">Usuario</th>
+                                    <th class="text-left py-3 px-4">Rol</th>
+                                    <th class="text-left py-3 px-4">Estado</th>
+                                    <th class="text-left py-3 px-4">Creado</th>
+                                    <th class="text-left py-3 px-4">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <tr><td colspan="5" class="text-center py-6 text-gray-400">Cargando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referencia rápida de roles -->
+            <div class="mt-6 bg-white rounded-2xl shadow-xl p-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Referencia de permisos por rol</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="border border-purple-200 rounded-xl p-4">
+                        <p class="font-bold text-purple-700 mb-2">👑 Administrador</p>
+                        <ul class="space-y-1 text-gray-600">
+                            <li>✅ Registro</li><li>✅ Consulta</li><li>✅ Actualizar</li>
+                            <li>✅ Dashboard</li><li>✅ Crear usuarios</li>
+                        </ul>
+                    </div>
+                    <div class="border border-blue-200 rounded-xl p-4">
+                        <p class="font-bold text-blue-700 mb-2">🔧 Operador</p>
+                        <ul class="space-y-1 text-gray-600">
+                            <li>✅ Registro</li><li>✅ Consulta</li><li>✅ Actualizar</li>
+                            <li>✅ Dashboard</li><li>❌ Crear usuarios</li>
+                        </ul>
+                    </div>
+                    <div class="border border-emerald-200 rounded-xl p-4">
+                        <p class="font-bold text-emerald-700 mb-2">📝 Registrador</p>
+                        <ul class="space-y-1 text-gray-600">
+                            <li>✅ Registro</li><li>✅ Consulta</li><li>✅ Actualizar</li>
+                            <li>❌ Dashboard</li><li>❌ Crear usuarios</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal edición de usuario -->
+    <div id="edit-user-modal" class="hidden fixed inset-0 bg-black/50 z-[150] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-lg font-bold text-gray-800">Editar usuario: <span id="edit-username-display" class="text-emerald-600"></span></h3>
+                <button onclick="closeEditUser()" class="text-gray-400 hover:text-gray-600 text-2xl leading-none">&times;</button>
+            </div>
+            <form id="form-edit-user" class="space-y-4">
+                <input type="hidden" id="edit-user-id">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Rol</label>
+                    <select id="edit-role"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="registrador">Registrador</option>
+                        <option value="operador">Operador</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-3">
+                    <input type="checkbox" id="edit-active" class="w-4 h-4 accent-emerald-600">
+                    <label for="edit-active" class="text-sm font-medium text-gray-600">Usuario activo</label>
+                </div>
+                <!-- Contraseña actual (solo al editar la propia cuenta) -->
+                <div id="edit-old-password-section" class="hidden">
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Contraseña actual</label>
+                    <input id="edit-old-password" type="password" autocomplete="current-password"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        placeholder="••••••••">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Nueva contraseña <span class="text-gray-400 font-normal">(dejar vacío para no cambiar)</span></label>
+                    <input id="edit-password" type="password" autocomplete="new-password"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        placeholder="••••••••">
+                </div>
+                <div id="edit-confirm-password-section" class="hidden">
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Confirmar nueva contraseña</label>
+                    <input id="edit-password-confirm" type="password" autocomplete="new-password"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        placeholder="••••••••">
+                </div>
+                <p id="edit-user-error" class="text-red-500 text-sm min-h-[18px]"></p>
+                <div class="flex gap-3 pt-1">
+                    <button type="button" onclick="closeEditUser()"
+                        class="flex-1 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 font-medium">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                        class="flex-1 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-medium">
+                        Guardar cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal del Mapa -->
+    <div id="mapa-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center p-4" style="display: none;">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl flex flex-col" style="max-height: 90vh;">
+            <div class="flex items-center justify-between p-4 border-b flex-shrink-0">
+                <h3 class="text-lg font-bold text-gray-800">📍 Seleccionar Ubicación - Murillo, Tolima</h3>
+                <button onclick="cerrarMapa()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div class="p-4 flex-grow overflow-auto">
+                <p class="text-sm text-gray-600 mb-3">Haz clic en el mapa para marcar la ubicación exacta donde viste al animal.</p>
+                <div id="mapa" class="w-full rounded-lg border border-gray-300" style="height: 350px;"></div>
+            </div>
+            <div class="flex justify-end space-x-3 p-4 border-t bg-gray-50 flex-shrink-0">
+                <button onclick="cerrarMapa()" class="px-4 py-2 text-gray-600 hover:text-gray-800">Cancelar</button>
+                <button onclick="confirmarUbicacion()" id="btn-confirmar-ubicacion" disabled
+                    class="px-6 py-2 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Confirmar ubicación
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ficha Completa -->
+    <div id="ficha-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-2 md:p-4 overflow-y-auto" style="display: none;">
+        <div id="ficha-modal-content" class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl mx-auto my-4 flex flex-col transition-all duration-300 max-h-[92vh] overflow-hidden">
+            <!-- Header del modal -->
+            <div class="flex items-center justify-between p-3 md:p-4 border-b bg-gradient-to-r from-emerald-600 to-teal-600 rounded-t-2xl flex-shrink-0">
+                <div class="flex items-center gap-3">
+                    <span id="ficha-icon" class="text-3xl md:text-4xl">🐕</span>
+                    <div>
+                        <h3 id="ficha-nombre" class="text-lg md:text-xl font-bold text-white">Nombre de la mascota</h3>
+                        <p id="ficha-subtitulo" class="text-emerald-100 text-xs md:text-sm">Especie - Raza</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleFichaFullscreen()" class="text-white hover:text-emerald-200 text-xl p-1" title="Expandir">
+                        <span id="ficha-expand-icon">⛶</span>
+                    </button>
+                    <button onclick="cerrarFichaModal()" class="text-white hover:text-emerald-200 text-3xl leading-none">&times;</button>
+                </div>
+            </div>
+
+            <!-- Indicador de scroll -->
+            <div class="bg-amber-100 text-amber-800 text-xs text-center py-1 px-2 flex-shrink-0">
+                ↓ Desliza hacia abajo para ver toda la informacion ↓
+            </div>
+
+            <!-- Contenido del modal -->
+            <div class="flex-grow overflow-y-auto p-4 md:p-6">
+                <div class="grid md:grid-cols-3 gap-4 md:gap-6">
+                    <!-- Columna izquierda: Foto y badges -->
+                    <div class="md:col-span-1">
+                        <div id="ficha-foto-container" class="w-full aspect-square bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                            <span class="text-8xl text-gray-300">🐾</span>
+                        </div>
+
+                        <!-- Badges de estado -->
+                        <div id="ficha-badges" class="flex flex-wrap gap-2 mb-4">
+                            <!-- Se llenan dinámicamente -->
+                        </div>
+
+                        <!-- Botones de acción -->
+                        <div class="space-y-3">
+                            <button onclick="abrirActualizarDatos()"
+                                class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-amber-500 rounded-xl font-semibold hover:bg-amber-600 transition-colors shadow-md border-2 border-amber-600"
+                                style="color: #1a1a1a;">
+                                <span>✏️</span>
+                                <span>Actualizar Datos</span>
+                            </button>
+                            <button onclick="abrirActualizarFotos()"
+                                class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-500 rounded-xl font-semibold hover:bg-blue-600 transition-colors shadow-md border-2 border-blue-600"
+                                style="color: #ffffff;">
+                                <span>📷</span>
+                                <span>Actualizar Fotos</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha: Información -->
+                    <div class="md:col-span-2 space-y-4">
+                        <!-- Información General -->
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">📋 Información General</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <span class="text-xs text-gray-500">ID</span>
+                                    <p id="ficha-id" class="font-mono text-sm text-gray-800">-</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500">Fecha Registro</span>
+                                    <p id="ficha-fecha" class="text-sm text-gray-800">-</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500">Sexo</span>
+                                    <p id="ficha-sexo" class="text-sm text-gray-800">-</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500">Edad</span>
+                                    <p id="ficha-edad" class="text-sm text-gray-800">-</p>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-xs text-gray-500">Descripcion</span>
+                                    <p id="ficha-descripcion" class="text-sm text-gray-800">-</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Salud -->
+                        <div class="bg-red-50 rounded-xl p-4">
+                            <h4 class="text-sm font-bold text-red-600 uppercase tracking-wider mb-3">🏥 Salud</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <span class="text-xs text-gray-500">Esterilizado</span>
+                                    <p id="ficha-esterilizado" class="text-sm text-gray-800">-</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500">Vacunas</span>
+                                    <p id="ficha-vacunas" class="text-sm text-gray-800">-</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500">Desparasitaciones</span>
+                                    <p id="ficha-desparasitaciones" class="text-sm text-gray-800">-</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500">Enfermedad</span>
+                                    <p id="ficha-enfermedad" class="text-sm text-gray-800">-</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comportamiento -->
+                        <div class="bg-amber-50 rounded-xl p-4">
+                            <h4 class="text-sm font-bold text-amber-600 uppercase tracking-wider mb-3">🐾 Comportamiento</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <span class="text-xs text-gray-500">Conducta</span>
+                                    <p id="ficha-conducta" class="text-sm text-gray-800">-</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500">Mordeduras</span>
+                                    <p id="ficha-mordeduras" class="text-sm text-gray-800">-</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Situacion -->
+                        <div class="bg-blue-50 rounded-xl p-4">
+                            <h4 class="text-sm font-bold text-blue-600 uppercase tracking-wider mb-3">📍 Situacion y Ubicacion</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <span class="text-xs text-gray-500">Situacion</span>
+                                    <p id="ficha-situacion" class="text-sm text-gray-800">-</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500">Estado de Tenencia</span>
+                                    <p id="ficha-tenencia" class="text-sm text-gray-800">-</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500">Apto para Adopcion</span>
+                                    <p id="ficha-adopcion" class="text-sm text-gray-800">-</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500">Coordenadas</span>
+                                    <p id="ficha-coordenadas" class="text-sm text-gray-800 font-mono">-</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tutor -->
+                        <div class="bg-emerald-50 rounded-xl p-4">
+                            <h4 class="text-sm font-bold text-emerald-600 uppercase tracking-wider mb-3">👤 Datos del Tutor</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <span class="text-xs text-gray-500">Nombre</span>
+                                    <p id="ficha-tutor" class="text-sm text-gray-800">-</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-500">Telefono</span>
+                                    <p id="ficha-telefono" class="text-sm text-gray-800">-</p>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-xs text-gray-500">Ubicacion</span>
+                                    <p id="ficha-ubicacion" class="text-sm text-gray-800">-</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer del modal -->
+            <div class="flex justify-end gap-3 p-4 border-t bg-gray-50 rounded-b-2xl flex-shrink-0">
+                <button onclick="cerrarFichaModal()" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Actualizar Fotos -->
+    <div id="fotos-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 overflow-y-auto" style="display: none;">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-auto flex flex-col my-4" style="max-height: 85vh;">
+            <div class="flex items-center justify-between p-4 border-b bg-gradient-to-r from-blue-500 to-cyan-500 rounded-t-2xl">
+                <h3 class="text-lg font-bold text-white">📷 Actualizar Fotos</h3>
+                <button onclick="cerrarFotosModal()" class="text-white hover:text-blue-200 text-2xl">&times;</button>
+            </div>
+
+            <div class="p-4 overflow-y-auto flex-grow">
+                <p id="fotos-mascota-info" class="text-gray-600 mb-3 text-sm">Subir nuevas fotos para: <strong>-</strong></p>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <!-- Foto Frontal -->
+                    <div class="text-center">
+                        <div id="fotos-preview-frontal" class="w-full h-20 bg-blue-50 border-2 border-dashed border-blue-300 rounded-lg flex items-center justify-center mb-1 overflow-hidden">
+                            <span class="text-2xl text-blue-300">📷</span>
+                        </div>
+                        <label class="cursor-pointer bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs inline-block hover:bg-blue-200">
+                            Frontal
+                            <input type="file" id="nueva-foto-frontal" accept="image/*" class="hidden" onchange="previewNuevaFoto(this, 'frontal')">
+                        </label>
+                    </div>
+
+                    <!-- Foto Lateral -->
+                    <div class="text-center">
+                        <div id="fotos-preview-lateral" class="w-full h-20 bg-amber-50 border-2 border-dashed border-amber-300 rounded-lg flex items-center justify-center mb-1 overflow-hidden">
+                            <span class="text-2xl text-amber-300">📷</span>
+                        </div>
+                        <label class="cursor-pointer bg-amber-100 text-amber-700 px-2 py-1 rounded text-xs inline-block hover:bg-amber-200">
+                            Lateral
+                            <input type="file" id="nueva-foto-lateral" accept="image/*" class="hidden" onchange="previewNuevaFoto(this, 'lateral')">
+                        </label>
+                    </div>
+
+                    <!-- Foto Superior -->
+                    <div class="text-center">
+                        <div id="fotos-preview-superior" class="w-full h-20 bg-purple-50 border-2 border-dashed border-purple-300 rounded-lg flex items-center justify-center mb-1 overflow-hidden">
+                            <span class="text-2xl text-purple-300">📷</span>
+                        </div>
+                        <label class="cursor-pointer bg-purple-100 text-purple-700 px-2 py-1 rounded text-xs inline-block hover:bg-purple-200">
+                            Superior
+                            <input type="file" id="nueva-foto-superior" accept="image/*" class="hidden" onchange="previewNuevaFoto(this, 'superior')">
+                        </label>
+                    </div>
+                </div>
+
+                <p class="text-xs text-gray-500 text-center mt-2">Max 5MB por imagen</p>
+
+                <!-- Boton para enviar fotos -->
+                <div class="mt-4 pt-3 border-t border-gray-200">
+                    <button onclick="guardarNuevasFotos()" id="btn-guardar-fotos"
+                        class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-lg font-bold hover:from-emerald-600 hover:to-teal-600 transition-all shadow-lg">
+                        <span class="text-xl">📤</span>
+                        <span>ENVIAR FOTOS AL SERVIDOR</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-3 p-4 border-t bg-gray-50 rounded-b-2xl">
+                <button onclick="cerrarFotosModal()" class="px-6 py-2 bg-gray-300 text-gray-800 rounded-lg hover:bg-gray-400 font-medium">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="flex items-center justify-center space-x-2">
+                <span>🐾</span>
+                <span>&copy; 2026 en Honor a Neron - Murillo al rescate. Todos los derechos reservados a quien no quiera los animales.</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js?v=5"></script>
+    <script src="js/forms.js?v=4"></script>
+    <script src="js/dashboard.js?v=1"></script>
+    <script src="js/auth.js?v=1"></script>
+    <script>
+        // ============================================
+        // MAPA INTERACTIVO
+        // ============================================
+        let mapa = null;
+        let marcador = null;
+        let ubicacionSeleccionada = null;
+        let mapaDestino = 'registro'; // 'registro' | 'actualizar'
+
+        // Coordenadas de Murillo, Tolima
+        const MURILLO_COORDS = [4.8756, -75.1647];
+
+        function abrirMapa(destino) {
+            if (destino) mapaDestino = destino;
+            const modal = document.getElementById('mapa-modal');
+            modal.style.display = 'flex';
+
+            // Inicializar mapa si no existe
+            setTimeout(() => {
+                if (!mapa) {
+                    mapa = L.map('mapa').setView(MURILLO_COORDS, 14);
+
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap contributors'
+                    }).addTo(mapa);
+
+                    // Agregar marcador del centro de Murillo
+                    L.marker(MURILLO_COORDS).addTo(mapa)
+                        .bindPopup('Centro de Murillo, Tolima')
+                        .openPopup();
+
+                    // Evento de clic en el mapa
+                    mapa.on('click', function(e) {
+                        const lat = e.latlng.lat.toFixed(6);
+                        const lng = e.latlng.lng.toFixed(6);
+
+                        // Remover marcador anterior si existe
+                        if (marcador) {
+                            mapa.removeLayer(marcador);
+                        }
+
+                        // Crear nuevo marcador
+                        marcador = L.marker([lat, lng], {
+                            icon: L.icon({
+                                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+                                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+                                iconSize: [25, 41],
+                                iconAnchor: [12, 41],
+                                popupAnchor: [1, -34],
+                                shadowSize: [41, 41]
+                            })
+                        }).addTo(mapa);
+
+                        marcador.bindPopup(`📍 Ubicación seleccionada<br>Lat: ${lat}<br>Lng: ${lng}`).openPopup();
+
+                        ubicacionSeleccionada = { lat, lng };
+                        document.getElementById('btn-confirmar-ubicacion').disabled = false;
+                    });
+                } else {
+                    mapa.invalidateSize();
+                }
+            }, 100);
+        }
+
+        function cerrarMapa() {
+            document.getElementById('mapa-modal').style.display = 'none';
+        }
+
+        function confirmarUbicacion() {
+            if (ubicacionSeleccionada) {
+                const prefix = mapaDestino === 'actualizar' ? 'edit-' : '';
+                document.getElementById(prefix + 'latitud').value = ubicacionSeleccionada.lat;
+                document.getElementById(prefix + 'longitud').value = ubicacionSeleccionada.lng;
+                document.getElementById(prefix + 'coordenadas-display').classList.remove('hidden');
+                cerrarMapa();
+            }
+        }
+
+        // Exponer funciones globalmente
+        window.abrirMapa = abrirMapa;
+        window.cerrarMapa = cerrarMapa;
+        window.confirmarUbicacion = confirmarUbicacion;
+
+        // Event listeners para los botones del mapa (registro y actualizar)
+        (function() {
+            const btnMapa = document.getElementById('btn-abrir-mapa');
+            if (btnMapa) {
+                btnMapa.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    abrirMapa('registro');
+                });
+            }
+            const btnMapaEdit = document.getElementById('edit-btn-abrir-mapa');
+            if (btnMapaEdit) {
+                btnMapaEdit.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    abrirMapa('actualizar');
+                });
+            }
+        })();
+
+        // Cerrar modales con tecla Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('ficha-modal').style.display === 'flex') {
+                    cerrarFichaModal();
+                }
+                if (document.getElementById('fotos-modal').style.display === 'flex') {
+                    cerrarFotosModal();
+                }
+                if (document.getElementById('mapa-modal').style.display === 'flex') {
+                    cerrarMapa();
+                }
+            }
+        });
+
+        // Cerrar modales al hacer clic fuera del contenido
+        document.getElementById('ficha-modal').addEventListener('click', function(e) {
+            if (e.target === this) cerrarFichaModal();
+        });
+
+        document.getElementById('fotos-modal').addEventListener('click', function(e) {
+            if (e.target === this) cerrarFotosModal();
+        });
+    </script>
+</body>
+</html>

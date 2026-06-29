@@ -1,0 +1,39 @@
+# ── Secretos y configuración local ──────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Base de datos (contiene hashes de contraseñas y usuarios reales) ─
+*.db
+*.sqlite
+*.sqlite3
+users.db
+
+# ── Dependencias ────────────────────────────────────────────────
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# ── Build / Tailwind ────────────────────────────────────────────
+dist/
+css/output.css
+
+# ── Exports n8n con UUIDs/credenciales reales (sin sanear) ──────
+n8n/*.local.json
+
+# ── Certificados / claves (nunca subir) ─────────────────────────
+*.pem
+*.key
+*.crt
+*.csr
+
+# ── Sistema / editores ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+*.swp

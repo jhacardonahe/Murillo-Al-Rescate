@@ -1,0 +1,11 @@
+ @import "tailwindcss";
+
+  @theme {
+    --color-primary: #10b981;
+    --color-secondary: #059669;
+    --color-accent: #f59e0b;
+    --color-pet-green: #10b981;
+    --color-pet-blue: #3b82f6;
+    --color-pet-orange: #f97316;
+    --color-pet-pink: #ec4899;
+  }
